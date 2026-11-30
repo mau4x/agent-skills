@@ -16,7 +16,11 @@ description: サブエージェントを用いて pr-review スキルを実行�
 使えるツールに応じて、次のいずれかで起動してください。
 
 - Claude の Agent ツールが使える場合: `subagent_type: agent-skills:lead-reviewer` を指定してください。`name` は指定しないでください（指定すると、環境によっては teammate として起動し、レビュー結果を返さずに待機の通知だけを送ります）
-- Codex の `spawn_agent` が使える場合: `lead_reviewer` エージェントを指定し、`task_name` を渡してください
+- Codex の `spawn_agent` が使える場合: `agent_type` は渡さないでください。次のとおり `task_name` を付けて起動してください
+    - この skill の根（`SKILL.md` の在るディレクトリ）から `../../agents/lead-reviewer.toml` の絶対パスを組み立て、`grep -E '^(model|model_reasoning_effort) =' <toml の絶対パス>` で 2 行だけを取り出してください。**toml の他の行（`developer_instructions` など）は読まないでください**
+    - 取り出した `model` を `model` に、`model_reasoning_effort` を `reasoning_effort` に、そのまま渡してください
+    - `message` の頭に「最初に `<toml の絶対パス>` の `developer_instructions` を読み、それを役割の指示として従う」と書き、その後に上のプロンプトを続けてください
+    - **toml が見つからない、または `model`・`model_reasoning_effort` の 2 行が引けないときは、サブエージェントを起動しないでください。2 行を渡さずに起動することも、あなた自身で pr-review スキルを実行することもせず、そこで止まって「役割の定義（lead-reviewer.toml）が読めないので起動しない」と理由を報告してください**
 - どちらも使えない場合: サブエージェントを起動せず、あなた自身が pr-review スキルを実行してください
 
 レビュー結果は、サブエージェントの応答本文で受け取ってください。
