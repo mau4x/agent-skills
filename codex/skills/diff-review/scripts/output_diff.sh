@@ -30,7 +30,12 @@ export GIT_OBJECT_DIRECTORY="$temporary_directory/objects"
 export GIT_ALTERNATE_OBJECT_DIRECTORIES="$original_object_directory${GIT_ALTERNATE_OBJECT_DIRECTORIES:+:$GIT_ALTERNATE_OBJECT_DIRECTORIES}"
 
 git read-tree HEAD
-git add -A -- \
-  ':(top,exclude).agent/temp/*' \
-  ':(top,glob,exclude)tmp-index_*'
+# 作業ツリー全体を一時インデックスに載せてから、レビューの作業ファイルだけを HEAD の状態へ戻します。
+# 罠: 除外を `git add` の pathspec（`:(exclude)`）で書かないでください。
+#   `.agent/` を .gitignore に入れたリポでは、除外の pathspec が無視されたパスに当たり、
+#   `git add` が rc 1 を返して止まります。
+git add -A
+git reset -q HEAD -- \
+  ':(top).agent/temp' \
+  ':(top,glob)tmp-index_*'
 git --no-pager diff --no-color --cached "$target_commit" > "$output_path"
