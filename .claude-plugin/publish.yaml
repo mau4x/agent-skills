@@ -1,0 +1,14 @@
+# minagi-plugin publish がこの plugin を写すときの設定（mau4x/minagi-plugin の publish/include.go）。
+#
+# include: 写すもの。書くと既定の一覧を使わなくなり、plugin.json が指す置き場（codex/skills）も自動では足されない。
+#   写すものを全部並べる。
+#   - codex/agents: Codex の役割（*.toml）。Codex の plugin は agent を持てないので、skill が toml から
+#     model・model_reasoning_effort を引いて spawn_agent に渡し、子が developer_instructions を読む
+#   - agents: Claude の agent（*.md）
+#   ライセンスのファイルなど、既定に入るものを根に足したら、ここにも足す。
+include:
+  - codex/skills
+  - codex/agents
+  - agents
+  - README.md
+  - LICENSE
