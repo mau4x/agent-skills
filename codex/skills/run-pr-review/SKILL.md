@@ -16,7 +16,7 @@ description: サブエージェントを用いて pr-review スキルを実行�
 使えるツールに応じて、次のいずれかで起動してください。
 
 - Claude の Agent ツールが使える場合: `subagent_type: agent-skills:lead-reviewer` を指定してください。`name` は指定しないでください（指定すると、環境によっては teammate として起動し、レビュー結果を返さずに待機の通知だけを送ります）
-- Codex の `spawn_agent` が使える場合: `agent_type` は渡さないでください。次のとおり `task_name` を付けて起動してください
+- Codex の `spawn_agent` が使える場合: `lead_reviewer` の役割で起動してください。`agent_type` は渡さず、次のとおり `task_name` を付けて起動してください
     - この skill の根（`SKILL.md` の在るディレクトリ）から `../../agents/lead-reviewer.toml` の絶対パスを組み立て、`grep -E '^(model|model_reasoning_effort) =' <toml の絶対パス>` で 2 行だけを取り出してください。**toml の他の行（`developer_instructions` など）は読まないでください**
     - 取り出した `model` を `model` に、`model_reasoning_effort` を `reasoning_effort` に、そのまま渡してください
     - `message` の頭に「最初に `<toml の絶対パス>` の `developer_instructions` を読み、それを役割の指示として従う」と書き、その後に上のプロンプトを続けてください
