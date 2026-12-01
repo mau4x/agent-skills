@@ -54,13 +54,17 @@ description: /goal機能と連携し、指定されたGitHub Issueに記載の�
         - そのため、プロンプトに、過去のレビュー結果や修正内容を含めることは禁止します。
         - `修正後の再レビューです`のような、過去にレビューや修正を行ったという事実を伝えることも禁止します。
     - コードレビューを総括するエージェントタイプが利用可能であれば、そのエージェントタイプを指定して起動してください。
-        - Claude の Agent ツールが使える場合: `subagent_type: agent-skills:lead-reviewer` を指定してください。`name` は指定しないでください（指定すると、環境によっては teammate として起動し、レビュー結果を返さずに待機の通知だけを送ります）
-        - Codex の `spawn_agent` が使える場合: `lead_reviewer` の役割で起動してください。`agent_type` は渡さず、次のとおり `task_name` を付けて起動してください
+        <!-- runtime:claude -->
+        - `subagent_type: agent-skills:lead-reviewer` を指定してください。`name` は指定しないでください（指定すると、環境によっては teammate として起動し、結果を返さずに待機の通知だけを送ります）
+        <!-- /runtime -->
+        <!-- runtime:codex -->
+        - `lead_reviewer` の役割で起動してください。`agent_type` は渡さず、次のとおり `task_name` を付けて起動してください
             - この skill の根（`SKILL.md` の在るディレクトリ）から `../../agents/lead-reviewer.toml` の絶対パスを組み立て、`grep -E '^(model|model_reasoning_effort) =' <toml の絶対パス>` で 2 行だけを取り出してください。**toml の他の行（`developer_instructions` など）は読まないでください**
             - 取り出した `model` を `model` に、`model_reasoning_effort` を `reasoning_effort` に、そのまま渡してください
             - `message` の頭に「最初に `<toml の絶対パス>` の `developer_instructions` を読み、それを役割の指示として従う」と書き、その後に上のプロンプトを続けてください
             - **toml が見つからない、または `model`・`model_reasoning_effort` の 2 行が引けないときは、サブエージェントを起動しないでください。2 行を渡さずに起動することも、あなた自身で `diff-review` スキルを実行することもせず、そこで止まって「役割の定義（lead-reviewer.toml）が読めないので起動しない」と理由を報告してください**
-        - どちらも使えない場合: サブエージェントを起動せず、あなた自身が `diff-review` スキルを実行してください
+        <!-- /runtime -->
+        - サブエージェントを起動するツールが使えない場合: サブエージェントを起動せず、あなた自身が `diff-review` スキルを実行してください
         - レビュー結果は、サブエージェントの応答本文で受け取ってください
     - コードレビューが終わるまで、待機し他の行動はしない
 2. 受け取ったコードレビュー結果を`.agent/temp/impl_${課題番号}/review_result-${レビュー回数}.md`に保存する
@@ -94,13 +98,17 @@ description: /goal機能と連携し、指定されたGitHub Issueに記載の�
 もし、実装用のサブエージェントを利用する場合は、以下の点に注意してください。
 
 - 実装用のサブエージェントは、使えるツールに応じて次のいずれかで起動してください
-    - Claude の Agent ツールが使える場合: `subagent_type: agent-skills:luna-developer` を指定してください。`name` は指定しないでください（指定すると、環境によっては teammate として起動し、結果を返さずに待機の通知だけを送ります）
-    - Codex の `spawn_agent` が使える場合: `luna_developer` の役割で起動してください。`agent_type` は渡さず、次のとおり `task_name` を付けて起動してください
+    <!-- runtime:claude -->
+    - `subagent_type: agent-skills:luna-developer` を指定してください。`name` は指定しないでください（指定すると、環境によっては teammate として起動し、結果を返さずに待機の通知だけを送ります）
+    <!-- /runtime -->
+    <!-- runtime:codex -->
+    - `luna_developer` の役割で起動してください。`agent_type` は渡さず、次のとおり `task_name` を付けて起動してください
         - この skill の根（`SKILL.md` の在るディレクトリ）から `../../agents/luna-developer.toml` の絶対パスを組み立て、`grep -E '^(model|model_reasoning_effort) =' <toml の絶対パス>` で 2 行だけを取り出してください。**toml の他の行（`developer_instructions` など）は読まないでください**
         - 取り出した `model` を `model` に、`model_reasoning_effort` を `reasoning_effort` に、そのまま渡してください
         - `message` の頭に「最初に `<toml の絶対パス>` の `developer_instructions` を読み、それを役割の指示として従う」と書き、その後に実装の指示を続けてください
         - **toml が見つからない、または `model`・`model_reasoning_effort` の 2 行が引けないときは、サブエージェントを起動しないでください。2 行を渡さずに起動することも、あなた自身で実装することもせず、そこで止まって「役割の定義（luna-developer.toml）が読めないので起動しない」と理由を報告してください**
-    - どちらも使えない場合: サブエージェントを起動せず、あなた自身が実装してください
+    <!-- /runtime -->
+    - サブエージェントを起動するツールが使えない場合: サブエージェントを起動せず、あなた自身が実装してください
 
 - 実装用のサブエージェントには、設計方針、要件、公開API、依存関係、互換性、セキュリティ、性能などのトレードオフの判断が必要なタスクを実装させることは避けてください
     - そのような判断が必要な場合は、親エージェントが判断し、実装用のサブエージェントには、判断済みの方針に従って実装させてください

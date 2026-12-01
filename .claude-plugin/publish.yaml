@@ -1,14 +1,22 @@
-# minagi-plugin publish がこの plugin を写すときの設定（mau4x/minagi-plugin の publish/include.go）。
+# minagi-plugin publish がこの plugin を写すときの設定（mau4x/minagi-plugin の publish/include.go・publish/split.go）。
 #
-# include: 写すもの。書くと既定の一覧を使わなくなり、plugin.json が指す置き場（codex/skills）も自動では足されない。
-#   写すものを全部並べる。
+# include: 写すもの。書くと既定の一覧を使わなくなる。写すものを全部並べる。
 #   - codex/agents: Codex の役割（*.toml）。Codex の plugin は agent を持てないので、skill が toml から
 #     model・model_reasoning_effort を引いて spawn_agent に渡し、子が developer_instructions を読む
 #   - agents: Claude の agent（*.md）
+#   README.md は写さない。人が GitHub で読む説明で、どちらの runtime も読まない。codex/skills へのリンクを持ち、
+#   Claude 側では skills/ に替わるので、写すと指す先が無くなる。
+#   .codex-plugin は並べなくても publish が写す（mau4x/minagi-plugin#106）。
 #   ライセンスのファイルなど、既定に入るものを根に足したら、ここにも足す。
+#
+# split: codex/skills を Claude と Codex に分けて書き出す。.md の中の <!-- runtime:claude --> / <!-- runtime:codex -->
+#   … <!-- /runtime --> の囲みは、その runtime の側にだけ残る。囲みの外の行は両方に残る。
+#   codex/skills は split の from なので include に並べない（重なると publish が止まる）。
 include:
-  - codex/skills
   - codex/agents
   - agents
-  - README.md
   - LICENSE
+split:
+  - from: codex/skills
+    claude: skills
+    codex: codex/skills
