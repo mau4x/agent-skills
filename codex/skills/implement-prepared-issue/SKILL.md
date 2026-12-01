@@ -58,7 +58,7 @@ description: /goal機能と連携し、指定されたGitHub Issueに記載の�
         - `subagent_type: agent-skills:lead-reviewer` を指定してください。`name` は指定しないでください（指定すると、環境によっては teammate として起動し、結果を返さずに待機の通知だけを送ります）
         <!-- /runtime -->
         <!-- runtime:codex -->
-        - `lead_reviewer` の役割で起動してください。`agent_type` は渡さず、次のとおり `task_name` を付けて起動してください
+        - `spawn_agent` を使い、`lead_reviewer` の役割で起動してください。`agent_type` は渡さず、次のとおり `task_name` を付けて起動してください
             - この skill の根（`SKILL.md` の在るディレクトリ）から `../../agents/lead-reviewer.toml` の絶対パスを組み立て、`grep -E '^(model|model_reasoning_effort) =' <toml の絶対パス>` で 2 行だけを取り出してください。**toml の他の行（`developer_instructions` など）は読まないでください**
             - 取り出した `model` を `model` に、`model_reasoning_effort` を `reasoning_effort` に、そのまま渡してください
             - `message` の頭に「最初に `<toml の絶対パス>` の `developer_instructions` を読み、それを役割の指示として従う」と書き、その後に上のプロンプトを続けてください
@@ -102,7 +102,7 @@ description: /goal機能と連携し、指定されたGitHub Issueに記載の�
     - `subagent_type: agent-skills:luna-developer` を指定してください。`name` は指定しないでください（指定すると、環境によっては teammate として起動し、結果を返さずに待機の通知だけを送ります）
     <!-- /runtime -->
     <!-- runtime:codex -->
-    - `luna_developer` の役割で起動してください。`agent_type` は渡さず、次のとおり `task_name` を付けて起動してください
+    - `spawn_agent` を使い、`luna_developer` の役割で起動してください。`agent_type` は渡さず、次のとおり `task_name` を付けて起動してください
         - この skill の根（`SKILL.md` の在るディレクトリ）から `../../agents/luna-developer.toml` の絶対パスを組み立て、`grep -E '^(model|model_reasoning_effort) =' <toml の絶対パス>` で 2 行だけを取り出してください。**toml の他の行（`developer_instructions` など）は読まないでください**
         - 取り出した `model` を `model` に、`model_reasoning_effort` を `reasoning_effort` に、そのまま渡してください
         - `message` の頭に「最初に `<toml の絶対パス>` の `developer_instructions` を読み、それを役割の指示として従う」と書き、その後に実装の指示を続けてください
