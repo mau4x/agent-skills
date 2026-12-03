@@ -1,7 +1,7 @@
 # minagi-plugin publish がこの plugin を写すときの設定（mau4x/minagi-plugin の publish/include.go・publish/split.go）。
 #
 # include: 写すもの。書くと既定の一覧を使わなくなる。写すものを全部並べる。
-#   - codex/agents: Codex の役割（*.toml）。Codex の plugin は agent を持てないので、skill が toml から
+#   - codex/agents: Codex の役割（*.toml）と起動の手順（spawn.md）。Codex の plugin は agent を持てないので、skill が手順に従って toml から
 #     model・model_reasoning_effort を引いて spawn_agent に渡し、子が developer_instructions を読む
 #   - agents: Claude の agent（*.md）
 #   README.md は写さない。人が GitHub で読む説明で、どちらの runtime も読まない。codex/skills へのリンクを持ち、

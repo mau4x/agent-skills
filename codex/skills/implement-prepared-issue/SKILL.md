@@ -58,11 +58,10 @@ description: /goal機能と連携し、指定されたGitHub Issueに記載の�
         - `subagent_type: agent-skills:lead-reviewer` を指定してください。`name` は指定しないでください（指定すると、環境によっては teammate として起動し、結果を返さずに待機の通知だけを送ります）
         <!-- /runtime -->
         <!-- runtime:codex -->
-        - `spawn_agent` を使い、`lead_reviewer` の役割で起動してください。`agent_type` は渡さず、次のとおり `task_name` を付けて起動してください
-            - この skill の根（`SKILL.md` の在るディレクトリ）から `../../agents/lead-reviewer.toml` の絶対パスを組み立て、`grep -E '^(model|model_reasoning_effort) =' <toml の絶対パス>` で 2 行だけを取り出してください。**toml の他の行（`developer_instructions` など）は読まないでください**
-            - 取り出した `model` を `model` に、`model_reasoning_effort` を `reasoning_effort` に、そのまま渡してください
-            - `message` の頭に「最初に `<toml の絶対パス>` の `developer_instructions` を読み、それを役割の指示として従う」と書き、その後に上のプロンプトを続けてください
-            - **toml が見つからない、または `model`・`model_reasoning_effort` の 2 行が引けないときは、サブエージェントを起動しないでください。2 行を渡さずに起動することも、あなた自身で `diff-review` スキルを実行することもせず、そこで止まって「役割の定義（lead-reviewer.toml）が読めないので起動しない」と理由を報告してください**
+        - `spawn_agent` を使い、`lead_reviewer` の役割で起動してください。この skill の根（`SKILL.md` の在るディレクトリ）を起点に `../../agents/spawn.md` を読み、その手順に従ってください
+            - toml: `../../agents/lead-reviewer.toml`（起点は同じ）
+            - 頼み: 上のプロンプト
+            - **`spawn.md` が読めないときは、サブエージェントを起動しないでください。役割の作業をあなた自身で代わりに行うこともせず、そこで止まって「起動の手順（spawn.md）が読めないので起動しない」と理由を報告してください**
         <!-- /runtime -->
         - サブエージェントを起動するツールが使えない場合: サブエージェントを起動せず、あなた自身が `diff-review` スキルを実行してください
         - レビュー結果は、サブエージェントの応答本文で受け取ってください
@@ -99,14 +98,13 @@ description: /goal機能と連携し、指定されたGitHub Issueに記載の�
 
 - 実装用のサブエージェントは、使えるツールに応じて次のいずれかで起動してください
     <!-- runtime:claude -->
-    - `subagent_type: agent-skills:luna-developer` を指定してください。`name` は指定しないでください（指定すると、環境によっては teammate として起動し、結果を返さずに待機の通知だけを送ります）
+    - `subagent_type: agent-skills:haiku-developer` を指定してください。`name` は指定しないでください（指定すると、環境によっては teammate として起動し、結果を返さずに待機の通知だけを送ります）
     <!-- /runtime -->
     <!-- runtime:codex -->
-    - `spawn_agent` を使い、`luna_developer` の役割で起動してください。`agent_type` は渡さず、次のとおり `task_name` を付けて起動してください
-        - この skill の根（`SKILL.md` の在るディレクトリ）から `../../agents/luna-developer.toml` の絶対パスを組み立て、`grep -E '^(model|model_reasoning_effort) =' <toml の絶対パス>` で 2 行だけを取り出してください。**toml の他の行（`developer_instructions` など）は読まないでください**
-        - 取り出した `model` を `model` に、`model_reasoning_effort` を `reasoning_effort` に、そのまま渡してください
-        - `message` の頭に「最初に `<toml の絶対パス>` の `developer_instructions` を読み、それを役割の指示として従う」と書き、その後に実装の指示を続けてください
-        - **toml が見つからない、または `model`・`model_reasoning_effort` の 2 行が引けないときは、サブエージェントを起動しないでください。2 行を渡さずに起動することも、あなた自身で実装することもせず、そこで止まって「役割の定義（luna-developer.toml）が読めないので起動しない」と理由を報告してください**
+    - `spawn_agent` を使い、`luna_developer` の役割で起動してください。この skill の根（`SKILL.md` の在るディレクトリ）を起点に `../../agents/spawn.md` を読み、その手順に従ってください
+        - toml: `../../agents/luna-developer.toml`（起点は同じ）
+        - 頼み: 実装の指示
+        - **`spawn.md` が読めないときは、サブエージェントを起動しないでください。役割の作業をあなた自身で代わりに行うこともせず、そこで止まって「起動の手順（spawn.md）が読めないので起動しない」と理由を報告してください**
     <!-- /runtime -->
     - サブエージェントを起動するツールが使えない場合: サブエージェントを起動せず、あなた自身が実装してください
 

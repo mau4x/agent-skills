@@ -13,11 +13,10 @@
 - `subagent_type: agent-skills:focused-reviewer` を指定してください。`name` は指定しないでください（指定すると、環境によっては teammate として起動し、結果を返さずに待機の通知だけを送ります）
 <!-- /runtime -->
 <!-- runtime:codex -->
-- `spawn_agent` を使い、`focused_reviewer` の役割で起動してください。`agent_type` は渡さず、次のとおり `task_name` を付けて起動してください
-    - この skill の根（`SKILL.md` の在るディレクトリ）から `../../agents/focused-reviewer.toml` の絶対パスを組み立て、`grep -E '^(model|model_reasoning_effort) =' <toml の絶対パス>` で 2 行だけを取り出してください。**toml の他の行（`developer_instructions` など）は読まないでください**
-    - 取り出した `model` を `model` に、`model_reasoning_effort` を `reasoning_effort` に、そのまま渡してください
-    - `message` の頭に「最初に `<toml の絶対パス>` の `developer_instructions` を読み、それを役割の指示として従う」と書き、その後に観点の頼みを続けてください
-    - **toml が見つからない、または `model`・`model_reasoning_effort` の 2 行が引けないときは、サブエージェントを起動しないでください。2 行を渡さずに起動することも、あなた自身でレビューすることもせず、そこで止まって「役割の定義（focused-reviewer.toml）が読めないので起動しない」と理由を報告してください**
+- `spawn_agent` を使い、`focused_reviewer` の役割で起動してください。この skill の根（`SKILL.md` の在るディレクトリ）を起点に `../../agents/spawn.md` を読み、その手順に従ってください
+    - toml: `../../agents/focused-reviewer.toml`（起点は同じ）
+    - 頼み: 観点の頼み
+    - **`spawn.md` が読めないときは、サブエージェントを起動しないでください。役割の作業をあなた自身で代わりに行うこともせず、そこで止まって「起動の手順（spawn.md）が読めないので起動しない」と理由を報告してください**
 <!-- /runtime -->
 - サブエージェントを起動するツールが使えない場合: サブエージェントを起動せず、あなた自身が観点を 1 つずつ順にレビューしてください
 
