@@ -14,7 +14,7 @@
 <!-- /runtime -->
 <!-- runtime:codex -->
 - `spawn_agent` を使い、`focused_reviewer` の役割で起動してください。この skill の根（`SKILL.md` の在るディレクトリ）を起点に `../../agents/spawn.md` を読み、その手順に従ってください
-    - toml: `../../agents/focused-reviewer.toml`（起点は同じ）
+    - toml: `../../agents/focused-reviewer.toml`（起点は同じ）。**`spawn.md` を読み終えるまで開かず、読んだ後も `spawn.md` が示す 2 行だけを取り出してください**
     - 頼み: 観点の頼み
     - **`spawn.md` が読めないときは、サブエージェントを起動しないでください。役割の作業をあなた自身で代わりに行うこともせず、そこで止まって「起動の手順（spawn.md）が読めないので起動しない」と理由を報告してください**
 <!-- /runtime -->

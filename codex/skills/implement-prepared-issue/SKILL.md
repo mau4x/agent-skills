@@ -59,7 +59,7 @@ description: /goal機能と連携し、指定されたGitHub Issueに記載の�
         <!-- /runtime -->
         <!-- runtime:codex -->
         - `spawn_agent` を使い、`lead_reviewer` の役割で起動してください。この skill の根（`SKILL.md` の在るディレクトリ）を起点に `../../agents/spawn.md` を読み、その手順に従ってください
-            - toml: `../../agents/lead-reviewer.toml`（起点は同じ）
+            - toml: `../../agents/lead-reviewer.toml`（起点は同じ）。**`spawn.md` を読み終えるまで開かず、読んだ後も `spawn.md` が示す 2 行だけを取り出してください**
             - 頼み: 上のプロンプト
             - **`spawn.md` が読めないときは、サブエージェントを起動しないでください。役割の作業をあなた自身で代わりに行うこともせず、そこで止まって「起動の手順（spawn.md）が読めないので起動しない」と理由を報告してください**
         <!-- /runtime -->
@@ -102,7 +102,7 @@ description: /goal機能と連携し、指定されたGitHub Issueに記載の�
     <!-- /runtime -->
     <!-- runtime:codex -->
     - `spawn_agent` を使い、`luna_developer` の役割で起動してください。この skill の根（`SKILL.md` の在るディレクトリ）を起点に `../../agents/spawn.md` を読み、その手順に従ってください
-        - toml: `../../agents/luna-developer.toml`（起点は同じ）
+        - toml: `../../agents/luna-developer.toml`（起点は同じ）。**`spawn.md` を読み終えるまで開かず、読んだ後も `spawn.md` が示す 2 行だけを取り出してください**
         - 頼み: 実装の指示
         - **`spawn.md` が読めないときは、サブエージェントを起動しないでください。役割の作業をあなた自身で代わりに行うこともせず、そこで止まって「起動の手順（spawn.md）が読めないので起動しない」と理由を報告してください**
     <!-- /runtime -->
