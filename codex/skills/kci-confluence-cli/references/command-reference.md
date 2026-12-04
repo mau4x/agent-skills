@@ -1,6 +1,6 @@
 # kci-confluence-cli Command Reference
 
-この reference は https://confluence-cli.readthedocs.io/ja/latest/ の要点を、Codex が `uvx --from kci-confluence-cli confluence ...` 形式で使いやすいようにまとめたものです。
+この reference は https://confluence-cli.readthedocs.io/ja/latest/ の要点を、エージェントが `uvx --from kci-confluence-cli confluence ...` 形式で使いやすいようにまとめたものです。
 
 ## 共通
 
