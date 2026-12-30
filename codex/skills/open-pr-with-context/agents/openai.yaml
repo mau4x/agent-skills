@@ -1,0 +1,3 @@
+interface:
+  display_name: "open-pr-with-context"
+  short_description: "セルフレビューと他者レビューへの対応を記録し、PRをレビュー可能にします"
