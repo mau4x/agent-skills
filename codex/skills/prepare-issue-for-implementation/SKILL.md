@@ -11,9 +11,16 @@ description: 指定されたGitHub Issueについて、後続の実装に必要�
 
 後続の実装では、以下のようにIssueのURLだけを指定して`implement-prepared-issue`スキルを実行することを想定しています。
 
+<!-- runtime:claude -->
+```text
+/agent-skills:implement-prepared-issue ${URL}
+```
+<!-- /runtime -->
+<!-- runtime:codex -->
 ```text
 $implement-prepared-issue ${URL}
 ```
+<!-- /runtime -->
 
 実装を行うエージェントは、このスキルの実行時の会話コンテキストを引き継がないことを前提としてください。
 GitHub Issueの本文及びコメントから、追加の大きな調査や意思決定を行わずに実装に着手できる状態を目指します。

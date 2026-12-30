@@ -2,6 +2,7 @@
 privateなリポジトリから、共有可能なskillsをコピーしてきたリポジトリ
 
 この `plugin` 枝は、Claude Code / Codex の plugin として kci-marketplace へ載せる元である（`minagi-plugin publish`）。
+この枝の `implement-prepared-issue` は、実装の後に push と Draft PR の作成まで行う。同じブランチに PR が既に在るので、下の開発ワークフローの `draft-pr-with-context` は PR を作らず、その URL を報告して終わる。
 
 ## 注意
 
@@ -147,9 +148,6 @@ GitHubの課題を与えると、それを要件として、要件の充足を�
 ```
 
 などのプロンプトで利用できます。
-
-作成されたpending状態のレビューは、読んだ後にPRの承認を依頼すると、承認（Approve）として送信されます。
-Codexで、レビューを作成したのとは別のセッションで承認を依頼するときは、`$gen-pr-comment <PRのURL> を承認してください`のようにスキルを名指ししてください（Codex 0.179.0は、既定でスキルの説明文を一覧から省くため、名指ししないとこのスキルが読まれません）。
 
 
 ### 開発ワークフロー
