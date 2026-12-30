@@ -1,8 +1,8 @@
 # agent-skills
 privateなリポジトリから、共有可能なskillsをコピーしてきたリポジトリ
 
-この `plugin` 枝は、Claude Code / Codex の plugin として kci-marketplace へ載せる元である（`minagi-plugin publish`）。
-この枝の `implement-prepared-issue` は、実装の後に push と Draft PR の作成まで行う。同じブランチに PR が既に在るので、下の開発ワークフローの `draft-pr-with-context` は PR を作らず、その URL を報告して終わる。
+この `plugin` ブランチは、Claude Code / Codex の plugin として kci-marketplace へ載せる元である（`minagi-plugin publish`）。
+このブランチの `implement-prepared-issue` は、実装の後に push と Draft PR の作成まで行う。作業ブランチに PR が既に在るので、下の開発ワークフローの `draft-pr-with-context` は PR を作らず、その URL を報告して終わる。
 
 ## 注意
 
