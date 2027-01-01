@@ -83,6 +83,12 @@ max_concurrent_threads_per_session = 13
             - https://github.com/openai/symphony/blob/main/.codex/skills/commit/SKILL.md を少し調整したものを使っているが、本リポジトリには入れていない
 
 
+#### [codex/skills/simplify-review](codex/skills/simplify-review)
+
+変更をもっと単純にできないかを見直し、減らせるコード・概念・検査・説明を挙げます（単純化・統一化・共通化）。
+不具合は探しません。サブエージェントは使わないので、`pr-review` / `diff-review` より軽く済みます。先に減らしておくと、後のレビューで見る量も減ります。
+この `plugin` ブランチだけにあるスキルです。
+
 #### [codex/skills/pr-review](codex/skills/pr-review)
 
 最終調整時期: GPT-6.2
